@@ -1,7 +1,7 @@
 ---
 import Layout from '@layouts/Layout.astro'
 import Hero from '@components/Hero'
-import ProjectCard from '@components/ProjectCard.astro'
+import ProjectCarousel from '@components/ProjectCarousel.astro'
 import SkillsTabs from '@components/SkillsTabs'
 import Icon from '@components/Icon'
 import { getCollection } from 'astro:content'
@@ -36,17 +36,7 @@ const MyAge = Math.floor(
         </div>
     </section>
     <section class="page-container site-section" id="projects">
-        <div class="section-heading-row">
-            <h2 class="page-home-section-heading">Projects</h2>
-            <a class="link text-sm" href="/projects">
-                All projects
-            </a>
-        </div>
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
-            {topProjects.map((project, index) => (
-                <ProjectCard project={project} index={index} />
-            ))}
-        </div>
+        <ProjectCarousel projects={topProjects} />
     </section>
     <section class="page-container site-section" id="about">
         <h2 class="page-home-section-heading">About Me</h2>

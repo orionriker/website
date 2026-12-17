@@ -21,5 +21,12 @@ const projects = (await getCollection('projects')).sort(
                 <ProjectCard project={project} index={index} />
             ))}
         </div>
+
+        <figure class="projects-easter-egg">
+            <blockquote>
+                <p>"To boldly go where no one has gone before."</p>
+            </blockquote>
+            <figcaption>Jean-Luc Picard</figcaption>
+        </figure>
     </section>
 </Layout>

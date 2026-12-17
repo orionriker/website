@@ -1,0 +1,140 @@
+---
+import type { CollectionEntry } from 'astro:content'
+import Icon from '@components/Icon'
+import ProjectCard from '@components/ProjectCard.astro'
+
+interface Props {
+    projects: CollectionEntry<'projects'>[]
+}
+
+const { projects } = Astro.props
+---
+
+<div
+    class="project-carousel"
+    data-project-carousel
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Featured projects"
+>
+    <div class="section-heading-row project-carousel-heading">
+        <h2 class="page-home-section-heading">Projects</h2>
+        <div class="project-carousel-controls">
+            <a class="link text-sm" href="/projects"> All projects </a>
+            <div class="project-carousel-buttons">
+                <button
+                    type="button"
+                    class="carousel-btn"
+                    data-project-carousel-prev
+                    aria-label="Previous project"
+                    aria-controls="featured-projects-track"
+                    disabled
+                >
+                    <Icon name="mdi:chevron-left" size={22} />
+                </button>
+                <button
+                    type="button"
+                    class="carousel-btn"
+                    data-project-carousel-next
+                    aria-label="Next project"
+                    aria-controls="featured-projects-track"
+                    disabled
+                >
+                    <Icon name="mdi:chevron-right" size={22} />
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <ul
+        id="featured-projects-track"
+        class="project-carousel-track"
+        data-project-carousel-track
+    >
+        {
+            projects.map((project, index) => (
+                <li class="project-carousel-slide">
+                    <ProjectCard project={project} index={index} />
+                </li>
+            ))
+        }
+    </ul>
+</div>
+
+<script>
+    const carouselCleanups = new Map<HTMLElement, () => void>()
+
+    const initProjectCarousels = () => {
+        document
+            .querySelectorAll<HTMLElement>('[data-project-carousel]')
+            .forEach((carousel) => {
+                if (carousel.dataset.bound) return
+                carousel.dataset.bound = 'true'
+
+                const track = carousel.querySelector<HTMLElement>(
+                    '[data-project-carousel-track]'
+                )
+                const prev = carousel.querySelector<HTMLButtonElement>(
+                    '[data-project-carousel-prev]'
+                )
+                const next = carousel.querySelector<HTMLButtonElement>(
+                    '[data-project-carousel-next]'
+                )
+                if (!track || !prev || !next) return
+
+                const updateButtons = () => {
+                    const maxScroll = Math.max(
+                        0,
+                        track.scrollWidth - track.clientWidth
+                    )
+                    prev.disabled =
+                        maxScroll <= 2 || track.scrollLeft <= 2
+                    next.disabled =
+                        maxScroll <= 2 || track.scrollLeft >= maxScroll - 2
+                }
+
+                const getStep = () => {
+                    const slides = track.querySelectorAll<HTMLElement>(
+                        '.project-carousel-slide'
+                    )
+                    if (slides.length < 2) return track.clientWidth
+                    return slides[1].offsetLeft - slides[0].offsetLeft
+                }
+
+                const controller = new AbortController()
+                const { signal } = controller
+
+                prev.addEventListener(
+                    'click',
+                    () => track.scrollBy({ left: -getStep() }),
+                    { signal }
+                )
+                next.addEventListener(
+                    'click',
+                    () => track.scrollBy({ left: getStep() }),
+                    { signal }
+                )
+                track.addEventListener('scroll', updateButtons, {
+                    passive: true,
+                    signal,
+                })
+
+                const resizeObserver = new ResizeObserver(updateButtons)
+                resizeObserver.observe(track)
+
+                carouselCleanups.set(carousel, () => {
+                    controller.abort()
+                    resizeObserver.disconnect()
+                })
+
+                updateButtons()
+            })
+    }
+
+    initProjectCarousels()
+    document.addEventListener('astro:page-load', initProjectCarousels)
+    document.addEventListener('astro:before-swap', () => {
+        carouselCleanups.forEach((cleanup) => cleanup())
+        carouselCleanups.clear()
+    })
+</script>

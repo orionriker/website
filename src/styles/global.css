@@ -292,6 +292,115 @@ body {
     margin-bottom: 0;
 }
 
+.project-carousel-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+.project-carousel-buttons {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.carousel-btn {
+    display: inline-flex;
+    width: 2.75rem;
+    height: 2.75rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-base-800);
+    border-radius: 999px;
+    background: var(--color-base-900);
+    color: var(--color-text-primary);
+    transition:
+        color 200ms ease,
+        border-color 200ms ease,
+        background-color 200ms ease;
+}
+.carousel-btn:hover:not(:disabled) {
+    border-color: var(--color-accent-500);
+    background: var(--color-base-800);
+    color: var(--color-accent-600);
+}
+.carousel-btn:disabled {
+    cursor: default;
+    opacity: 0.35;
+}
+.project-carousel-track {
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+}
+.project-carousel-track::-webkit-scrollbar {
+    display: none;
+}
+.project-carousel-slide {
+    display: flex;
+    flex: 0 0 86%;
+    min-width: 0;
+    scroll-snap-align: start;
+}
+.project-carousel-slide:last-child {
+    scroll-snap-align: end;
+}
+.project-carousel-slide > * {
+    width: 100%;
+}
+
+@media (width >= 768px) {
+    .project-carousel-track {
+        gap: 1.5rem;
+    }
+    .project-carousel-slide {
+        flex-basis: 60%;
+        max-width: 46rem;
+    }
+}
+
+@media (width < 640px) {
+    .project-carousel-heading {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    .project-carousel-controls {
+        justify-content: space-between;
+    }
+}
+
+@media (width >= 768px) {
+    .project-carousel-buttons {
+        display: none;
+    }
+    .project-carousel-track {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.5rem;
+        overflow-x: visible;
+        scroll-snap-type: none;
+    }
+    .project-carousel-slide {
+        flex: none;
+        max-width: none;
+        scroll-snap-align: none;
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-carousel-track {
+        scroll-behavior: smooth;
+    }
+}
+
 .project-card {
     @apply rounded-40 border-base-800 bg-base-900 flex h-full flex-col overflow-hidden border shadow;
 }
@@ -303,7 +412,7 @@ body {
     @apply ease-out-quint h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03];
 }
 .project-body {
-    @apply flex flex-1 flex-col gap-4 p-6 sm:p-8;
+    @apply flex flex-1 flex-col gap-4 p-6;
 }
 .project-kicker {
     @apply text-text-secondary;
@@ -333,6 +442,63 @@ body {
 }
 .project-actions {
     @apply mt-auto flex flex-wrap gap-3 pt-4;
+}
+
+@media (width < 1024px) {
+    .project-body {
+        gap: 0.75rem;
+        padding: 1.25rem;
+    }
+    .project-title {
+        font-size: 1.75rem;
+    }
+    .project-description {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+    }
+    .project-tags {
+        gap: 0.375rem;
+    }
+    .project-chip {
+        padding: 0.25rem 0.625rem;
+        font-size: 0.6875rem;
+    }
+    .project-actions {
+        gap: 0.5rem;
+        padding-top: 0.25rem;
+    }
+}
+
+@media (width >= 1024px) {
+    .project-body {
+        padding: 2rem;
+    }
+}
+
+.projects-easter-egg {
+    max-width: 34rem;
+    margin: 4rem auto 0;
+    text-align: center;
+}
+.projects-easter-egg blockquote {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--color-text-tertiary);
+    transition: color 300ms ease;
+}
+.projects-easter-egg:hover blockquote,
+.projects-easter-egg:focus-within blockquote {
+    color: var(--color-text-primary);
+}
+.projects-easter-egg figcaption {
+    margin-top: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
 }
 
 .btn {
