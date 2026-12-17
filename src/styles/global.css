@@ -349,10 +349,10 @@ body {
 }
 
 .project-page {
-    @apply pt-10 pb-20 sm:pt-14;
+    @apply pt-6 pb-16 sm:pt-14 sm:pb-20;
 }
 .project-breadcrumb {
-    @apply text-text-secondary mb-10 flex flex-wrap items-center gap-2 text-sm;
+    @apply text-text-secondary mb-6 flex flex-wrap items-center gap-2 text-sm sm:mb-10;
 }
 .project-header {
     @apply max-w-4xl;
@@ -364,19 +364,19 @@ body {
     line-height: 0.95;
     letter-spacing: -0.055em;
     text-wrap: balance;
-    @apply mt-4;
+    @apply mt-3 sm:mt-4;
 }
 .project-intro {
-    @apply text-text-secondary mt-6;
+    @apply text-text-secondary mt-4 sm:mt-6;
 }
 .project-detail-actions {
-    @apply mt-8 flex flex-wrap gap-3;
+    @apply mt-6 flex flex-wrap gap-3 sm:mt-8;
 }
 .project-header .project-tags {
-    @apply mt-6;
+    @apply mt-5 sm:mt-6;
 }
 .project-hero {
-    @apply border-base-800 bg-base-900 rounded-40 mt-12 overflow-hidden border;
+    @apply border-base-800 bg-base-900 rounded-40 mt-8 overflow-hidden border sm:mt-12;
     aspect-ratio: 16 / 10;
 }
 .project-hero .project-cover {
@@ -400,7 +400,7 @@ body {
     --tw-prose-pre-bg: var(--color-base-900);
     --tw-prose-th-borders: var(--color-base-800);
     --tw-prose-td-borders: var(--color-base-800);
-    @apply mx-auto mt-16 text-lg md:text-xl;
+    @apply mx-auto mt-10 text-lg sm:mt-16 md:text-xl;
 }
 .project-content h2,
 .project-content h3 {
@@ -408,6 +408,7 @@ body {
     font-family: var(--font-display);
     font-weight: 400;
     letter-spacing: -0.04em;
+    text-wrap: balance;
 }
 .project-content img {
     @apply border-base-800 rounded-3xl border;
@@ -420,6 +421,53 @@ body {
 }
 .project-content figcaption {
     @apply text-text-secondary mt-3 text-center text-sm;
+}
+.project-note-callout + h2 {
+    margin-top: 2rem;
+}
+
+@media (width < 640px) {
+    .project-detail-title {
+        line-height: 1;
+    }
+
+    .project-hero {
+        border-radius: 1.75rem;
+    }
+
+    .project-content h2,
+    .project-content h3 {
+        font-size: 2rem;
+        line-height: 1.1;
+    }
+
+    .project-content figure {
+        margin-block: 2rem;
+    }
+
+    .project-content figcaption {
+        padding-inline: 0.25rem;
+        line-height: 1.45;
+        text-align: left;
+    }
+
+    .project-note-callout {
+        margin-bottom: 1.5rem;
+        border-radius: 0 1rem 1rem 0;
+        padding: 0.85rem 1rem;
+    }
+
+    .project-note-callout + h2 {
+        margin-top: 1.25rem;
+    }
+
+    .project-note-body {
+        font-size: 1rem;
+    }
+
+    .project-detail-actions .btn {
+        flex: 1 1 auto;
+    }
 }
 
 .project-note-callout {
@@ -450,8 +498,22 @@ body {
  * Expandable project screenshots
  */
 .expand-btn {
-    @apply text-base-500 dark:text-base-400 absolute top-4 right-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 text-xs backdrop-blur-sm transition-colors hover:bg-black/80 hover:text-white;
+    @apply absolute top-4 right-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/65 px-3 py-1.5 text-xs text-white backdrop-blur-sm transition-colors hover:bg-black/80;
     cursor: pointer;
+}
+
+@media (width < 640px) {
+    .expand-btn {
+        min-height: 2.5rem;
+        padding: 0.45rem 0.85rem;
+        font-size: 0.78rem;
+    }
+
+    .project-image-frame > .expand-btn {
+        top: auto;
+        right: 0.75rem;
+        bottom: 0.75rem;
+    }
 }
 
 @media (prefers-color-scheme: light) {

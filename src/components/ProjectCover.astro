@@ -23,60 +23,58 @@ const {
 } = Astro.props
 ---
 
-{
-    slides.length > 0 ? (
-        <div
-            class="project-cover project-cover-carousel"
-            data-project-cover-carousel
-            role="img"
-            aria-label={coverAlt}
-        >
-            <div class="project-cover-glow" aria-hidden="true" />
-            <div class="project-cover-copy" aria-hidden="true">
-                <p class="project-cover-title">{title}</p>
-                {tagline && <p class="project-cover-tagline">{tagline}</p>}
-            </div>
-            {kicker && (
-                <p class="project-cover-kicker" aria-hidden="true">
-                    {kicker}
-                </p>
-            )}
-            <div class="project-cover-stage" aria-hidden="true">
-                {slides.map((slide, index) => (
-                    <div
-                        class:list={[
-                            'project-cover-slide',
-                            { 'is-active': index === 0 },
-                        ]}
-                        data-cover-slide
-                    >
-                        <div class="image-wrapper loading project-cover-slide-frame">
-                            <Image
-                                src={slide}
-                                alt=""
-                                class="project-cover-slide-img"
-                                loading={loading}
-                                widths={[480, 800, 1200, 1892]}
-                                sizes="(min-width: 64rem) 48vw, 90vw"
-                                onload="this.parentElement.classList.remove('loading')"
-                            />
-                        </div>
+{slides.length > 0 ? (
+    <div
+        class="project-cover project-cover-carousel"
+        data-project-cover-carousel
+        role="img"
+        aria-label={coverAlt}
+    >
+        <div class="project-cover-glow" aria-hidden="true" />
+        <div class="project-cover-copy" aria-hidden="true">
+            <p class="project-cover-title">{title}</p>
+            {tagline && <p class="project-cover-tagline">{tagline}</p>}
+        </div>
+        {kicker && (
+            <p class="project-cover-kicker" aria-hidden="true">
+                {kicker}
+            </p>
+        )}
+        <div class="project-cover-stage" aria-hidden="true">
+            {slides.map((slide, index) => (
+                <div
+                    class:list={[
+                        'project-cover-slide',
+                        { 'is-active': index === 0 },
+                    ]}
+                    data-cover-slide
+                >
+                    <div class="image-wrapper loading project-cover-slide-frame">
+                        <Image
+                            src={slide}
+                            alt=""
+                            class="project-cover-slide-img"
+                            loading={loading}
+                            widths={[480, 800, 1200, 1892]}
+                            sizes="(min-width: 64rem) 48vw, 90vw"
+                            onload="this.parentElement.classList.remove('loading')"
+                        />
                     </div>
-                ))}
-            </div>
+                </div>
+            ))}
         </div>
-    ) : (
-        <div class="image-wrapper loading project-cover-frame">
-            <Image
-                src={cover}
-                alt={coverAlt}
-                class="project-cover"
-                loading={loading}
-                onload="this.parentElement.classList.remove('loading')"
-            />
-        </div>
-    )
-}
+    </div>
+) : (
+    <div class="image-wrapper loading project-cover-frame">
+        <Image
+            src={cover}
+            alt={coverAlt}
+            class="project-cover"
+            loading={loading}
+            onload="this.parentElement.classList.remove('loading')"
+        />
+    </div>
+)}
 
 <style>
     .project-cover-carousel {
@@ -195,8 +193,7 @@ const {
 
     .project-cover-slide.is-active {
         opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1)
-            rotate(var(--cover-rot, 0deg));
+        transform: translate3d(0, 0, 0) scale(1) rotate(var(--cover-rot, 0deg));
     }
 
     .project-cover-slide-frame {
@@ -228,6 +225,53 @@ const {
         width: 100%;
         height: 100%;
         object-fit: cover;
+    }
+
+    @container (max-width: 30rem) {
+        .project-cover-copy {
+            top: 12cqw;
+            left: 6.5cqw;
+            width: 38cqw;
+        }
+
+        .project-cover-title {
+            font-size: 10.2cqw;
+        }
+
+        .project-cover-tagline {
+            margin-top: 1.8cqw;
+            font-size: 3.2cqw;
+            line-height: 1.38;
+            max-width: 37cqw;
+        }
+
+        .project-cover-kicker {
+            bottom: 6cqw;
+            left: 6.5cqw;
+            gap: 1.6cqw;
+            font-size: 2.4cqw;
+            letter-spacing: 0.1em;
+        }
+
+        .project-cover-kicker::before {
+            width: 1.2cqw;
+            height: 1.2cqw;
+            box-shadow: 0 0 2.4cqw #6ea0ff;
+        }
+
+        .project-cover-stage {
+            top: 8cqw;
+            left: 45.5cqw;
+            width: 50cqw;
+            height: 46cqw;
+        }
+
+        .project-cover-slide-frame {
+            border-radius: 2.4cqw;
+            box-shadow:
+                0 2cqw 5cqw rgb(0 0 0 / 0.5),
+                0 0 0 1px rgb(0 0 0 / 0.25);
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -262,7 +306,10 @@ const {
 
                 const show = (activeIndex: number) => {
                     slides.forEach((slide, index) => {
-                        slide.classList.toggle('is-active', index === activeIndex)
+                        slide.classList.toggle(
+                            'is-active',
+                            index === activeIndex
+                        )
                     })
                 }
 

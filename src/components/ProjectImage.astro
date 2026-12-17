@@ -12,16 +12,16 @@ const { src, alt = '', caption = '' } = Astro.props
 ---
 
 <figure data-project-image class="relative mx-auto my-10 block max-w-4xl">
-    <button
-        type="button"
-        data-project-expand
-        aria-label="Expand image"
-        class="expand-btn"
-    >
-        Expand ↗
-    </button>
-
     <div class="image-wrapper loading project-image-frame border-base-800 mx-auto block w-full max-w-[900px] cursor-pointer rounded-3xl border shadow-xl transition-transform duration-200 ease-in-out hover:scale-[1.01]">
+        <button
+            type="button"
+            data-project-expand
+            aria-label="Expand image"
+            class="expand-btn"
+        >
+            Expand ↗
+        </button>
+
         <Image
             src={src}
             alt={alt}
@@ -93,6 +93,12 @@ const { src, alt = '', caption = '' } = Astro.props
 
     .project-image-frame img {
         margin: 0;
+    }
+
+    @media (width < 640px) {
+        .project-image-dialog {
+            padding: 1rem 0.75rem;
+        }
     }
 </style>
 
