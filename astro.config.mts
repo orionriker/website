@@ -114,6 +114,7 @@ const subsetLocal = subsetFontProvider()
 import bun from '@wyattjoh/astro-bun-adapter'
 import tailwindcss from '@tailwindcss/vite'
 import preact from '@astrojs/preact'
+import mdx from '@astrojs/mdx'
 import iconpruner from '@lib/vite-plugin-icon-pruner'
 
 // https://astro.build/config
@@ -128,6 +129,7 @@ export default defineConfig({
     routeRules: {
         '/': { maxAge: 300, swr: 60 },
         '/projects': { maxAge: 300, swr: 60 },
+        '/projects/*': { maxAge: 300, swr: 60 },
     },
 
     logger: logHandlers.console(),
@@ -145,6 +147,7 @@ export default defineConfig({
             compat: true,
             devtools: false,
         }),
+        mdx(),
     ],
 
     experimental: {

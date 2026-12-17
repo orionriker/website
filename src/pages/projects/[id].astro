@@ -1,0 +1,118 @@
+---
+import { getEntry, render } from 'astro:content'
+import Layout from '@layouts/Layout.astro'
+import Icon from '@components/Icon'
+import ProjectCover from '@components/ProjectCover.astro'
+
+const { id } = Astro.params
+const project = id ? await getEntry('projects', id) : undefined
+
+if (!project) {
+    return new Response('Project not found', {
+        status: 404,
+        headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+    })
+}
+
+const { Content } = await render(project)
+const {
+    title,
+    description,
+    cover,
+    coverAlt,
+    coverSlides,
+    coverKicker,
+    coverTagline,
+    tags,
+    repo,
+    live,
+    note,
+} = project.data
+---
+
+<Layout
+    title={`${title} | Orion C. Riker`}
+    description={description}
+    page="projects"
+>
+    <article class="page-container project-page">
+        <nav aria-label="Breadcrumb" class="project-breadcrumb">
+            <a href="/projects" class="link">
+                Projects
+            </a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">{title}</span>
+        </nav>
+
+        <header class="project-header">
+            <p class="type-label-s project-kicker">Project</p>
+            <h1 class="project-detail-title">{title}</h1>
+            <p class="type-intro project-intro">{description}</p>
+
+            {(repo || live) && (
+                <div class="project-detail-actions">
+                    {repo && (
+                        <a
+                            href={repo}
+                            class="btn btn-primary"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Icon name="mdi:github" size={18} />
+                            View on GitHub
+                        </a>
+                    )}
+                    {live && (
+                        <a
+                            href={live}
+                            class="btn btn-secondary"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            <Icon name="mdi:open-in-new" size={18} />
+                            Visit site
+                        </a>
+                    )}
+                </div>
+            )}
+
+            {tags.length > 0 && (
+                <ul class="project-tags" aria-label="Tags">
+                    {tags.map((tag) => (
+                        <li class="chip project-chip">{tag}</li>
+                    ))}
+                </ul>
+            )}
+        </header>
+
+        <figure class="project-hero">
+            <ProjectCover
+                cover={cover}
+                coverAlt={coverAlt}
+                title={title}
+                tagline={coverTagline}
+                kicker={coverKicker}
+                slides={coverSlides}
+                loading="eager"
+            />
+        </figure>
+
+        <div class="project-content prose">
+            {note && (
+                <aside class="project-note-callout not-prose" role="note">
+                    <p class="project-note-title">
+                        <Icon
+                            name="mdi:information-outline"
+                            size={18}
+                            aria-hidden="true"
+                        />
+                        <span>Note</span>
+                    </p>
+                    <p class="project-note-body">{note}</p>
+                </aside>
+            )}
+
+            <Content />
+        </div>
+    </article>
+</Layout>

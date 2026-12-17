@@ -1,5 +1,6 @@
 import { readFileSync, readdirSync, statSync } from 'node:fs'
 import { join } from 'node:path'
+import type { Plugin, ViteDevServer } from 'vite'
 
 type IconifyIconsJSON = {
     prefix: string
@@ -67,7 +68,19 @@ function pruneIconSet(
     return pruned
 }
 
-export default function iconPruner() {
+function invalidateIconModules(server: ViteDevServer) {
+    for (const [id, mod] of server.moduleGraph.idToModuleMap) {
+        if (
+            id.endsWith('@iconify-json/mdi/icons.json') ||
+            id.endsWith('@iconify-json/cib/icons.json') ||
+            id.endsWith('/src/components/Icon.tsx')
+        ) {
+            server.moduleGraph.invalidateModule(mod)
+        }
+    }
+}
+
+export default function iconPruner(): Plugin {
     let cachedIcons: Set<string> | null = null
 
     const getUsedIcons = () => {
@@ -93,10 +106,20 @@ export default function iconPruner() {
             }
             return null
         },
-        handleHotUpdate({ file }: { file: string }) {
-            if (SOURCE_EXT.test(file)) {
-                cachedIcons = null // Force re-scan on next load
-            }
+        handleHotUpdate({ file, server }) {
+            if (!SOURCE_EXT.test(file) || !cachedIcons) return
+
+            const previous = cachedIcons
+            cachedIcons = null // Force re-scan on next load
+            const next = getUsedIcons()
+            const addedIcon = [...next].some((icon) => !previous.has(icon))
+
+            if (!addedIcon) return
+
+            // The pruned JSON module was already loaded, so a normal HMR update
+            // cannot see newly referenced icons. Reload with a fresh scan.
+            invalidateIconModules(server)
+            server.ws.send({ type: 'full-reload' })
         },
     }
 }

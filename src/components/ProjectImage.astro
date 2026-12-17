@@ -1,0 +1,151 @@
+---
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+
+interface Props {
+    src: ImageMetadata
+    alt?: string
+    caption?: string
+}
+
+const { src, alt = '', caption = '' } = Astro.props
+---
+
+<figure data-project-image class="relative mx-auto my-10 block max-w-4xl">
+    <button
+        type="button"
+        data-project-expand
+        aria-label="Expand image"
+        class="expand-btn"
+    >
+        Expand ↗
+    </button>
+
+    <div class="image-wrapper loading project-image-frame border-base-800 mx-auto block w-full max-w-[900px] cursor-pointer rounded-3xl border shadow-xl transition-transform duration-200 ease-in-out hover:scale-[1.01]">
+        <Image
+            src={src}
+            alt={alt}
+            data-project-screenshot
+            loading="lazy"
+            onload="this.parentElement.classList.remove('loading')"
+        />
+    </div>
+
+    {caption && (
+        <figcaption class="text-text-secondary mx-auto mt-3 max-w-[900px] text-center text-sm">
+            {caption}
+        </figcaption>
+    )}
+
+    <dialog
+        data-project-dialog
+        aria-label={alt || 'Expanded image'}
+        class="project-image-dialog"
+    >
+        <button
+            type="button"
+            data-project-close
+            aria-label="Close expanded image"
+            class="expand-btn"
+        >
+            Close ✕
+        </button>
+
+        <img
+            data-project-dialog-img
+            alt={alt}
+            class="max-h-[85vh] max-w-[95vw] cursor-zoom-out rounded-2xl object-contain"
+        />
+
+        {caption && (
+            <p class="text-text-secondary mx-auto mt-3 max-w-[900px] text-center text-sm">
+                {caption}
+            </p>
+        )}
+    </dialog>
+</figure>
+
+<style>
+    .project-image-dialog {
+        position: fixed;
+        inset: 0;
+        width: 100vw;
+        height: 100vh;
+        max-width: none;
+        max-height: none;
+        margin: 0;
+        padding: 1.5rem;
+        border: none;
+        background: rgba(0, 0, 0, 0.9);
+        backdrop-filter: blur(4px);
+    }
+
+    .project-image-dialog[open] {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .project-image-dialog::backdrop {
+        background: transparent;
+    }
+
+    .project-image-frame img {
+        margin: 0;
+    }
+</style>
+
+<script>
+    const initProjectImages = () => {
+        document
+            .querySelectorAll<HTMLElement>('[data-project-image]')
+            .forEach((container) => {
+                if (container.dataset.bound) return
+                container.dataset.bound = 'true'
+
+                const expandBtn = container.querySelector<HTMLButtonElement>(
+                    '[data-project-expand]'
+                )
+                const img = container.querySelector<HTMLImageElement>(
+                    '[data-project-screenshot]'
+                )
+                const dialog = container.querySelector<HTMLDialogElement>(
+                    '[data-project-dialog]'
+                )
+                const closeBtn = container.querySelector<HTMLButtonElement>(
+                    '[data-project-close]'
+                )
+                const dialogImg = container.querySelector<HTMLImageElement>(
+                    '[data-project-dialog-img]'
+                )
+
+                if (!img || !dialog || !dialogImg) return
+
+                const open = () => {
+                    dialogImg.src = img.currentSrc || img.src
+                    dialog.showModal()
+                    document.body.style.overflow = 'hidden'
+                }
+
+                expandBtn?.addEventListener('click', open)
+                img.addEventListener('click', open)
+                closeBtn?.addEventListener('click', () => dialog.close())
+                dialogImg.addEventListener('click', () => dialog.close())
+
+                dialog.addEventListener('click', (e) => {
+                    if (e.target === dialog) dialog.close()
+                })
+
+                dialog.addEventListener('close', () => {
+                    document.body.style.overflow = ''
+                })
+            })
+    }
+
+    initProjectImages()
+    document.addEventListener('astro:page-load', initProjectImages)
+    document.addEventListener('astro:before-swap', () => {
+        document.body.style.overflow = ''
+    })
+</script>

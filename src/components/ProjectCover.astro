@@ -1,0 +1,309 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+
+interface Props {
+    cover: ImageMetadata
+    coverAlt: string
+    title: string
+    tagline?: string
+    kicker?: string
+    slides?: ImageMetadata[]
+    loading?: 'lazy' | 'eager'
+}
+
+const {
+    cover,
+    coverAlt,
+    title,
+    tagline = '',
+    kicker = '',
+    slides = [],
+    loading = 'lazy',
+} = Astro.props
+---
+
+{
+    slides.length > 0 ? (
+        <div
+            class="project-cover project-cover-carousel"
+            data-project-cover-carousel
+            role="img"
+            aria-label={coverAlt}
+        >
+            <div class="project-cover-glow" aria-hidden="true" />
+            <div class="project-cover-copy" aria-hidden="true">
+                <p class="project-cover-title">{title}</p>
+                {tagline && <p class="project-cover-tagline">{tagline}</p>}
+            </div>
+            {kicker && (
+                <p class="project-cover-kicker" aria-hidden="true">
+                    {kicker}
+                </p>
+            )}
+            <div class="project-cover-stage" aria-hidden="true">
+                {slides.map((slide, index) => (
+                    <div
+                        class:list={[
+                            'project-cover-slide',
+                            { 'is-active': index === 0 },
+                        ]}
+                        data-cover-slide
+                    >
+                        <div class="image-wrapper loading project-cover-slide-frame">
+                            <Image
+                                src={slide}
+                                alt=""
+                                class="project-cover-slide-img"
+                                loading={loading}
+                                widths={[480, 800, 1200, 1892]}
+                                sizes="(min-width: 64rem) 48vw, 90vw"
+                                onload="this.parentElement.classList.remove('loading')"
+                            />
+                        </div>
+                    </div>
+                ))}
+            </div>
+        </div>
+    ) : (
+        <div class="image-wrapper loading project-cover-frame">
+            <Image
+                src={cover}
+                alt={coverAlt}
+                class="project-cover"
+                loading={loading}
+                onload="this.parentElement.classList.remove('loading')"
+            />
+        </div>
+    )
+}
+
+<style>
+    .project-cover-carousel {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        container-type: inline-size;
+        background: #000c1f;
+    }
+
+    .project-cover-glow {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            radial-gradient(
+                42% 58% at 73% 50%,
+                rgb(0 74 195 / 0.42),
+                rgb(0 74 195 / 0) 72%
+            ),
+            radial-gradient(
+                38% 48% at 98% 0%,
+                rgb(77 141 255 / 0.16),
+                transparent 72%
+            );
+    }
+
+    .project-cover-copy {
+        position: absolute;
+        top: 13.5cqw;
+        left: 7.5cqw;
+        z-index: 2;
+        width: 36cqw;
+    }
+
+    .project-cover-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 9.4cqw;
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+        color: #f5f8ff;
+        text-wrap: balance;
+    }
+
+    .project-cover-tagline {
+        margin: 2.2cqw 0 0;
+        font-family: var(--font-sans);
+        font-size: 1.78cqw;
+        line-height: 1.42;
+        color: #b8c6dd;
+        max-width: 32cqw;
+    }
+
+    .project-cover-kicker {
+        position: absolute;
+        bottom: 6.3cqw;
+        left: 7.5cqw;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 1cqw;
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 1.02cqw;
+        line-height: 1;
+        letter-spacing: 0.16em;
+        color: #6ea0ff;
+    }
+
+    .project-cover-kicker::before {
+        content: '';
+        width: 0.55cqw;
+        height: 0.55cqw;
+        border-radius: 999px;
+        background: #6ea0ff;
+        box-shadow: 0 0 1.2cqw #6ea0ff;
+    }
+
+    .project-cover-stage {
+        position: absolute;
+        top: 8.5cqw;
+        left: 46.5cqw;
+        z-index: 1;
+        width: 49cqw;
+        height: 45.5cqw;
+    }
+
+    .project-cover-slide {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        transform: translate3d(0, 1.4cqw, 0) scale(0.97)
+            rotate(var(--cover-rot, 0deg));
+        transition:
+            opacity 1100ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+        pointer-events: none;
+    }
+
+    .project-cover-slide:nth-child(1) {
+        --cover-rot: -3deg;
+    }
+
+    .project-cover-slide:nth-child(2) {
+        --cover-rot: 2.4deg;
+    }
+
+    .project-cover-slide:nth-child(3) {
+        --cover-rot: -1.6deg;
+    }
+
+    .project-cover-slide.is-active {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1)
+            rotate(var(--cover-rot, 0deg));
+    }
+
+    .project-cover-slide-frame {
+        width: 100%;
+        border-radius: 1.6cqw;
+        border: 1px solid rgb(255 255 255 / 0.14);
+        box-shadow:
+            0 2.2cqw 6cqw rgb(0 0 0 / 0.55),
+            0 0 0 1px rgb(0 0 0 / 0.25);
+    }
+
+    .project-cover-slide-frame:not(.loading) {
+        background: #101827;
+    }
+
+    .project-cover-slide-img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .project-cover-frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+    }
+
+    .project-cover-frame > img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .project-cover-slide {
+            transition: none;
+            transform: rotate(var(--cover-rot, 0deg));
+        }
+    }
+</style>
+
+<script>
+    const COVER_INTERVAL = 3600
+
+    const initProjectCovers = () => {
+        document
+            .querySelectorAll<HTMLElement>('[data-project-cover-carousel]')
+            .forEach((container) => {
+                if (container.dataset.bound) return
+                container.dataset.bound = 'true'
+
+                const slides = Array.from(
+                    container.querySelectorAll<HTMLElement>(
+                        '[data-cover-slide]'
+                    )
+                )
+                if (slides.length < 2) return
+
+                slides.forEach((slide) => {
+                    const rotation = (Math.random() * 8 - 4).toFixed(2)
+                    slide.style.setProperty('--cover-rot', `${rotation}deg`)
+                })
+
+                const show = (activeIndex: number) => {
+                    slides.forEach((slide, index) => {
+                        slide.classList.toggle('is-active', index === activeIndex)
+                    })
+                }
+
+                const reduceMotion = window.matchMedia(
+                    '(prefers-reduced-motion: reduce)'
+                ).matches
+                if (reduceMotion) {
+                    show(0)
+                    return
+                }
+
+                const order = slides.map((_, index) => index)
+                for (let i = order.length - 1; i > 0; i -= 1) {
+                    const j = Math.floor(Math.random() * (i + 1))
+                    const swap = order[i]
+                    order[i] = order[j]
+                    order[j] = swap
+                }
+
+                let position = 0
+                show(order[position])
+
+                const timer = window.setInterval(() => {
+                    position = (position + 1) % order.length
+                    show(order[position])
+                }, COVER_INTERVAL)
+
+                container.dataset.timer = String(timer)
+            })
+    }
+
+    const stopProjectCoverTimers = () => {
+        document
+            .querySelectorAll<HTMLElement>('[data-project-cover-carousel]')
+            .forEach((container) => {
+                const timer = Number(container.dataset.timer)
+                if (timer) window.clearInterval(timer)
+            })
+    }
+
+    initProjectCovers()
+    document.addEventListener('astro:page-load', initProjectCovers)
+    document.addEventListener('astro:before-swap', stopProjectCoverTimers)
+</script>

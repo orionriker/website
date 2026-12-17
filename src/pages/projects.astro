@@ -1,22 +1,25 @@
 ---
-// FOR: future implementaion.
-
+import { getCollection } from 'astro:content'
 import Layout from '@layouts/Layout.astro'
-//import ProjectCard from '@components/ProjectCard.astro'
+import ProjectCard from '@components/ProjectCard.astro'
+
+const projects = (await getCollection('projects')).sort(
+    (a, b) => a.data.order - b.data.order
+)
 ---
 
 <Layout
     title="Orion C. Riker | My Projects"
-    description="Orion C. Riker's portfolio"
+    description="Projects by Orion C. Riker"
     page="projects"
 >
-    <section class="py-16">
-        <div class="page-container">
-            <h2 class="page-heading">Projects</h2>
+    <section class="page-container site-section">
+        <h2 class="page-heading">Projects</h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <h1 class="text-2xl lg:text-4xl">:( Work in progress...</h1>
-            </div>
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+            {projects.map((project, index) => (
+                <ProjectCard project={project} index={index} />
+            ))}
         </div>
     </section>
 </Layout>

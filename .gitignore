@@ -6,6 +6,13 @@
 .env.build
 .env.deploy
 
+src/content/**/*.mdx
+src/content/**/*.astro
+src/content/**/*.svg
+src/content/**/*.png
+src/content/**/*.jpg
+src/content/**/*.webp
+
 .astro/
 dist/
 

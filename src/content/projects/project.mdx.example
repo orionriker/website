@@ -1,0 +1,77 @@
+---
+# Copy this file to a new file ending in .mdx, for example my-project.mdx.
+# The file name becomes the URL slug: my-project.mdx opens at /projects/my-project.
+# Use lowercase letters and hyphens in the file name.
+
+title: Project name
+description: One clear sentence shown on the project card and under the page title.
+
+# Optional: remove this line if the project has no status label.
+note: 'Work in Progress'
+
+# Cover images live in src/content/projects/images/covers/.
+cover: ./images/covers/project.webp
+coverAlt: Describe the cover image for people who cannot see it.
+
+# Optional: turn the cover into a fading carousel with two or more screenshots.
+# coverSlides:
+#     - ./images/screenshot-one.webp
+#     - ./images/screenshot-two.webp
+# coverTagline: One short line under the cover title.
+# coverKicker: SHORT LABEL
+
+tags:
+    - Tag one
+    - Tag two
+
+# Optional links. Remove a line when it does not apply.
+# repo: https://github.com/your-name/your-project
+# live: https://example.com
+
+# Lower numbers appear first. The home page shows the first three projects.
+order: 3
+---
+
+import ProjectImage from '../../components/ProjectImage.astro'
+import projectScreenshot from './images/project-screenshot.webp'
+
+## What it does
+
+Explain the project in plain language. State the problem it solves and what you built.
+
+- **Point one.** Explain a concrete feature or decision.
+- **Point two.** Explain another concrete feature or decision.
+- **Point three.** Explain a third concrete feature or decision.
+
+Describe the result in one or two sentences. Use facts from the project itself.
+
+## Screenshot
+
+Import each image at the top of the file and pass it to ProjectImage. Write a plain description in alt and explain the screenshot in caption. ProjectImage adds the expand button and full-screen dialog.
+
+<ProjectImage
+    src={projectScreenshot}
+    alt="Describe what appears in the screenshot"
+    caption="Explain what the screenshot shows and why it matters."
+/>
+
+## What I learned
+
+Share one or two specific lessons from building the project. Name the trade-off, bug, or decision that taught you something.
+
+{/*
+Reference
+- Frontmatter fields come from src/content.config.ts.
+  Required: title, description, cover, coverAlt, order.
+  Optional: note, repo, live, coverSlides, coverTagline, coverKicker.
+  tags and coverSlides default to an empty list.
+- All paths are relative to src/content/projects/.
+  Put covers in images/covers/ and screenshots in images/.
+- Import each screenshot at the top of the file and pass the imported value to
+  ProjectImage. A string path will not work.
+- Use ProjectImage for every screenshot so it gets the expand button and dialog.
+- Use .mdx when the project needs imports or components. Markdown works for
+  text-only projects, but it cannot import ProjectImage.
+- Use full resolution dark-theme screenshots where possible. Remove private data,
+  keys, tokens, email addresses, and serial numbers before publishing.
+*/}

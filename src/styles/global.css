@@ -282,17 +282,176 @@ body {
     }
 }
 
+/*
+ * Projects
+ */
+.section-heading-row {
+    @apply mb-12 flex flex-wrap items-end justify-between gap-4;
+}
+.section-heading-row .page-home-section-heading {
+    margin-bottom: 0;
+}
+
 .project-card {
-    @apply rounded-40! border-none! p-0! shadow;
+    @apply rounded-40 border-base-800 bg-base-900 flex h-full flex-col overflow-hidden border shadow;
 }
-.project-figure {
-    @apply flex h-full min-h-45 items-center justify-center rounded-3xl px-4 sm:min-h-87.5 lg:min-h-137.5 xl:min-h-112.5;
+.project-media {
+    @apply bg-base-950 block overflow-hidden;
+    aspect-ratio: 16 / 10;
 }
-.project-figure .project-image {
-    @apply w-105 transition-transform duration-300 ease-in-out group-hover:scale-105 group-hover:transform lg:w-142.5! xl:w-105!;
+.project-cover {
+    @apply ease-out-quint h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03];
+}
+.project-body {
+    @apply flex flex-1 flex-col gap-4 p-6 sm:p-8;
+}
+.project-kicker {
+    @apply text-text-secondary;
+}
+.project-title {
+    font-family: var(--font-display);
+    font-size: clamp(1.75rem, 1.35rem + 1vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+.project-title-link {
+    @apply transition-colors duration-200;
+}
+.project-title-link:hover {
+    color: var(--color-accent-500);
+}
+.project-description {
+    @apply text-text-secondary;
+}
+.project-tags {
+    @apply flex flex-wrap gap-2;
 }
 .project-chip {
-    @apply border-text-primary border bg-transparent!;
+    @apply border-base-700 text-text-secondary bg-transparent px-3 py-1.5 text-xs;
+}
+.project-actions {
+    @apply mt-auto flex flex-wrap gap-3 pt-4;
+}
+
+.btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold tracking-[-0.02em] transition-[background-color,border-color,color,transform] duration-200 active:scale-[0.98];
+}
+.btn-primary {
+    @apply bg-accent-800 hover:bg-accent-600 text-white;
+}
+[data-theme='dark'] .btn-primary {
+    @apply bg-accent-500 hover:bg-accent-400 text-base-950;
+}
+.btn-secondary {
+    @apply border-base-700 text-text-primary hover:border-base-500 hover:bg-base-800 border;
+}
+
+.project-page {
+    @apply pt-10 pb-20 sm:pt-14;
+}
+.project-breadcrumb {
+    @apply text-text-secondary mb-10 flex flex-wrap items-center gap-2 text-sm;
+}
+.project-header {
+    @apply max-w-4xl;
+}
+.project-detail-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 0.95;
+    letter-spacing: -0.055em;
+    text-wrap: balance;
+    @apply mt-4;
+}
+.project-intro {
+    @apply text-text-secondary mt-6;
+}
+.project-detail-actions {
+    @apply mt-8 flex flex-wrap gap-3;
+}
+.project-header .project-tags {
+    @apply mt-6;
+}
+.project-hero {
+    @apply border-base-800 bg-base-900 rounded-40 mt-12 overflow-hidden border;
+    aspect-ratio: 16 / 10;
+}
+.project-hero .project-cover {
+    @apply h-full w-full object-cover;
+}
+.project-content {
+    max-width: 68ch;
+    --tw-prose-body: var(--color-text-primary);
+    --tw-prose-headings: var(--color-text-primary);
+    --tw-prose-lead: var(--color-text-secondary);
+    --tw-prose-links: var(--color-accent-600);
+    --tw-prose-bold: var(--color-text-primary);
+    --tw-prose-counters: var(--color-text-secondary);
+    --tw-prose-bullets: var(--color-accent-500);
+    --tw-prose-hr: var(--color-base-800);
+    --tw-prose-quotes: var(--color-text-primary);
+    --tw-prose-quote-borders: var(--color-accent-500);
+    --tw-prose-captions: var(--color-text-secondary);
+    --tw-prose-code: var(--color-text-primary);
+    --tw-prose-pre-code: var(--color-text-primary);
+    --tw-prose-pre-bg: var(--color-base-900);
+    --tw-prose-th-borders: var(--color-base-800);
+    --tw-prose-td-borders: var(--color-base-800);
+    @apply mx-auto mt-16 text-lg md:text-xl;
+}
+.project-content h2,
+.project-content h3 {
+    @apply text-4xl;
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.04em;
+}
+.project-content img {
+    @apply border-base-800 rounded-3xl border;
+}
+.project-content a {
+    @apply decoration-1 underline-offset-2;
+}
+.project-content figure {
+    @apply my-10;
+}
+.project-content figcaption {
+    @apply text-text-secondary mt-3 text-center text-sm;
+}
+
+.project-note-callout {
+    @apply border-accent-500 bg-accent-500/[0.06] mb-8 rounded-r-lg border-l-[3px] px-4 py-3 text-sm;
+}
+.project-note-title {
+    @apply text-accent-600 mb-1 flex items-center gap-2 font-semibold;
+}
+.project-note-body {
+    @apply text-text-secondary m-0 text-lg leading-relaxed;
+}
+.project-note-badge {
+    @apply border-accent-400/30 text-accent-400 pointer-events-none absolute top-5 right-5 z-10 inline-flex items-center gap-1.5 rounded-full border bg-black/70 px-3 py-1 text-xs font-medium backdrop-blur-md;
+}
+.project-note-dot {
+    @apply relative flex h-2 w-2 shrink-0;
+}
+.project-note-dot::before {
+    content: '';
+    @apply bg-accent-400 absolute inline-flex h-full w-full animate-ping rounded-full opacity-75;
+}
+.project-note-dot::after {
+    content: '';
+    @apply bg-accent-500 relative inline-flex h-2 w-2 rounded-full;
+}
+
+/*
+ * Expandable project screenshots
+ */
+.expand-btn {
+    @apply text-base-500 dark:text-base-400 absolute top-4 right-4 z-10 flex items-center gap-2 rounded-full border border-white/20 bg-black/60 px-3 py-1.5 text-xs backdrop-blur-sm transition-colors hover:bg-black/80 hover:text-white;
+    cursor: pointer;
 }
 
 @media (prefers-color-scheme: light) {
@@ -328,6 +487,9 @@ body {
     display: block;
     width: 100%;
     height: auto;
+}
+.image-wrapper.loading img {
+    opacity: 0;
 }
 
 @keyframes shimmer {

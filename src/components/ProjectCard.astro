@@ -1,45 +1,89 @@
 ---
-// FOR: future implementaion.
-
-import { Image } from 'astro:assets'
+import type { CollectionEntry } from 'astro:content'
 import Icon from '@components/Icon'
+import ProjectCover from '@components/ProjectCover.astro'
 
 interface Props {
-    name: string
-    image: any
-    image_alt?: string
-    tags: string[]
-    wip?: boolean
+    project: CollectionEntry<'projects'>
+    index?: number
 }
 
-const { name, image, image_alt, tags, wip } = Astro.props
+const { project, index } = Astro.props
+const {
+    title,
+    description,
+    cover,
+    coverAlt,
+    coverSlides,
+    coverKicker,
+    coverTagline,
+    tags,
+    repo,
+    note,
+} = project.data
+const href = `/projects/${project.id}`
 ---
 
-<div class="card project-card group">
-    <figure class="project-figure">
-        <Image
-            src={image}
-            alt={image_alt || name + ' Logo'}
-            width={380}
-            height={0}
-            loading={'lazy'}
-            class="project-image"
-        />
-    </figure>
-    <div class="p-10 z-10">
-        <h2 class="card-title font-bold">{name}</h2>
-        <div class="flex flex-row justify-between items-center mt-2">
-            <div class="flex gap-2">
-                {tags.map((tag: string) => (
-                    <span class="chip project-chip">{tag}</span>
+<article class="project-card group">
+    <div class="project-media relative">
+        <a
+            href={href}
+            class="block h-full w-full"
+            tabindex="-1"
+            aria-hidden="true"
+        >
+            <ProjectCover
+                cover={cover}
+                coverAlt={coverAlt}
+                title={title}
+                tagline={coverTagline}
+                kicker={coverKicker}
+                slides={coverSlides}
+                loading="lazy"
+            />
+        </a>
+        {note && (
+            <p class="project-note-badge">
+                <span class="project-note-dot" aria-hidden="true"></span>
+                <span>{note}</span>
+            </p>
+        )}
+    </div>
+    <div class="project-body">
+        {index !== undefined && (
+            <p class="type-label-s project-kicker">
+                Project {String(index + 1).padStart(2, '0')}
+            </p>
+        )}
+        <h3 class="project-title">
+            <a href={href} class="project-title-link">
+                {title}
+            </a>
+        </h3>
+        <p class="project-description">{description}</p>
+        {tags.length > 0 && (
+            <ul class="project-tags" aria-label="Tags">
+                {tags.map((tag) => (
+                    <li class="chip project-chip">{tag}</li>
                 ))}
-            </div>
-            {wip && (
-                <span class="text-yellow-600 dark:text-yellow-400 text-sm flex flex-row justify-center items-center gap-2">
-                    <Icon name="mdi:information-outline" size={20} />
-                    Work In Progress
-                </span>
+            </ul>
+        )}
+        <div class="project-actions">
+            {repo && (
+                <a
+                    href={repo}
+                    class="btn btn-secondary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    <Icon name="mdi:github" size={18} />
+                    GitHub
+                </a>
             )}
+            <a href={href} class="btn btn-primary">
+                Read more
+                <Icon name="mdi:arrow-right" size={18} />
+            </a>
         </div>
     </div>
-</div>
+</article>

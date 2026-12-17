@@ -71,6 +71,7 @@
     },
     "dependencies": {
         "@astrojs/image-napi": "^0.1.0",
+        "@astrojs/mdx": "^8.2.0",
         "@astrojs/preact": "6.1.7",
         "@wyattjoh/astro-bun-adapter": "^2.1.1",
         "motion": "^15.0.3",
