@@ -10,48 +10,40 @@
 ARG BUILDER_IMAGE=dhi.io/bun:1.3-alpine3.22-dev
 ARG RUNTIME_IMAGE=dhi.io/bun:1.3-alpine3.22
 
-FROM --platform=$BUILDPLATFORM ${BUILDER_IMAGE} AS builder
-WORKDIR /app
-
-FROM --platform=$TARGETPLATFORM ${BUILDER_IMAGE} AS builder-target
+FROM --platform=$TARGETPLATFORM ${BUILDER_IMAGE} AS builder
 WORKDIR /app
 
 FROM --platform=$TARGETPLATFORM ${RUNTIME_IMAGE} AS runtime
 WORKDIR /app
 
 # ── Tini ───────────────────────────────────────────────────────────────────────
-FROM builder-target AS tini
+FROM builder AS tini
 
 # Normalize install path: alpine -> /sbin/tini, wolfi -> /usr/bin/tini
 RUN apk add --no-cache tini && cp "$(command -v tini)" /tini
 
-# ── Install: dev deps ──────────────────────────────────────────────────────────
-FROM builder AS install-dev
-WORKDIR /temp/dev
+# ── Runtime dependencies ───────────────────────────────────────────────────────
+FROM builder AS runtime-deps
+WORKDIR /app
 
 COPY package.json bun.lock ./
 
+# Keep only the binary matching the base image's libc; Bun installs both.
 RUN --mount=type=cache,id=bun-cache,target=/root/.bun/install/cache \
-    bun install --frozen-lockfile
-
-# ── Build ──────────────────────────────────────────────────────────────────────
-FROM builder AS build
-
-COPY --from=install-dev /temp/dev/node_modules ./node_modules
-COPY . .
-
-RUN bun b:b
-
-FROM builder-target AS sharp
-
-RUN bun install sharp
+    bun install --frozen-lockfile --production \
+    && if [ -e /lib/ld-musl-*.so* ]; then \
+         rm -rf node_modules/@napi-rs/image-linux-*-gnu; \
+       else \
+         rm -rf node_modules/@napi-rs/image-linux-*-musl; \
+       fi
 
 # ── Release ────────────────────────────────────────────────────────────────────
 FROM runtime AS release
 
-COPY --chown=nonroot:nonroot --from=build /app/dist ./dist
-COPY --chown=nonroot:nonroot --from=build /app/public ./public-default
-COPY --chown=nonroot:nonroot --from=sharp /app/node_modules ./node_modules
+# scripts/build.sh builds the portable dist/ before running docker buildx.
+COPY --chown=nonroot:nonroot --from=runtime-deps /app/node_modules/@napi-rs ./node_modules/@napi-rs
+COPY --chown=nonroot:nonroot ./dist ./dist
+COPY --chown=nonroot:nonroot ./public ./public-default
 
 COPY --chown=nonroot:nonroot ./scripts/docker/entrypoint.mts ./entrypoint.mts
 COPY --chown=nonroot:nonroot ./scripts/docker/healthcheck.mts ./healthcheck.mts

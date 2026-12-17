@@ -18,26 +18,19 @@ const MyAge = Math.floor(
     page="home"
 >
     <section class="page-container pt-6 pb-8" id="hero">
-        <div
-            class="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-40 bg-base-900 px-4 py-12 sm:px-6 sm:py-16 min-h-[calc(100svh-12rem)] lg:px-10 lg:py-20"
-        >
+        <div class="relative isolate flex flex-col items-center justify-center overflow-hidden rounded-40 bg-base-900 px-4 py-12 sm:px-6 sm:py-16 min-h-[calc(100svh-12rem)] lg:px-10 lg:py-20">
             <div
                 aria-hidden="true"
                 class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-40"
             >
-                <div
-                    class="bg-accent-400/15 absolute -top-1/3 left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full blur-[120px]"
-                >
-                </div>
+                <div class="bg-accent-400/15 absolute -top-1/3 left-1/2 h-[70%] w-[80%] -translate-x-1/2 rounded-full blur-[120px]"></div>
             </div>
             <Hero client:load transition:persist />
         </div>
     </section>
     <section class="page-container site-section" id="about">
         <h2 class="page-home-section-heading">About Me</h2>
-        <div
-            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:text-lg"
-        >
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:text-lg">
             <div class="card md:col-span-2">
                 <div class="card-content">
                     <p>
@@ -90,9 +83,7 @@ const MyAge = Math.floor(
                     </p>
                 </div>
             </div>
-            <div
-                class="flex flex-col gap-6 md:contents lg:flex lg:flex-col lg:gap-6"
-            >
+            <div class="flex flex-col gap-6 md:contents lg:flex lg:flex-col lg:gap-6">
                 <div class="card h-fit">
                     <h1 class="card-title">Current Focus</h1>
                     <div class="card-content">
@@ -108,17 +99,23 @@ const MyAge = Math.floor(
                     <h1 class="card-title">Contact</h1>
                     <div class="card-content">
                         <p>
-                            You can contact me via <a
+                            You can contact me via{' '}
+                            <a
                                 href="https://linkedin.com/in/orionriker"
                                 target="_blank"
-                                class="link underline-offset-2">LinkedIn</a
-                            >, or you can email me{' '}
+                                class="link underline-offset-2"
+                            >
+                                LinkedIn
+                            </a>
+                            , or you can email me{' '}
                             <a
                                 href="mailto:orionriker@proton.me"
                                 class="link underline-offset-2"
-                                >orionriker@proton.me</a
-                            >, or use any of the social media buttons (located
-                            in the footer and hero section).
+                            >
+                                orionriker@proton.me
+                            </a>
+                            , or use any of the social media buttons (located in
+                            the footer and hero section).
                         </p>
                     </div>
                 </div>

@@ -10,6 +10,7 @@ import {
     memoryCache,
     logHandlers,
 } from 'astro/config'
+import { napiImageService } from '@astrojs/image-napi'
 
 const isBuild = process.argv.includes('build')
 
@@ -88,12 +89,19 @@ function subsetFontProvider() {
         name: 'local-subset',
         init: (context: Parameters<NonNullable<typeof base.init>>[0]) =>
             base.init?.(context),
-        async resolveFont(options: NonNullable<Parameters<typeof base.resolveFont>>[0]) {
+        async resolveFont(
+            options: NonNullable<Parameters<typeof base.resolveFont>>[0]
+        ) {
             const result = await base.resolveFont?.(options)
             for (const face of result?.fonts ?? []) {
                 const url =
-                    'url' in face.src[0] ? String(face.src[0].url) : String(face.src[0].name ?? '')
-                face.meta = { ...face.meta, subset: url.includes('-Latin-') ? 'latin' : 'ext' }
+                    'url' in face.src[0]
+                        ? String(face.src[0].url)
+                        : String(face.src[0].name ?? '')
+                face.meta = {
+                    ...face.meta,
+                    subset: url.includes('-Latin-') ? 'latin' : 'ext',
+                }
             }
             return { fonts: result?.fonts ?? [] }
         },
@@ -114,6 +122,9 @@ export default defineConfig({
     adapter: bun(),
 
     cache: { provider: memoryCache() },
+    image: {
+        service: napiImageService(),
+    },
     routeRules: {
         '/': { maxAge: 300, swr: 60 },
         '/projects': { maxAge: 300, swr: 60 },
@@ -168,7 +179,7 @@ export default defineConfig({
 
         ssr: {
             noExternal: isBuild ? true : ['motion', 'framer-motion'],
-            external: ['sharp'],
+            external: ['@napi-rs/image'],
         },
 
         resolve: {

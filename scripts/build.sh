@@ -129,10 +129,12 @@ else
   echo -e "${MAGENTA}✦${NC} Type-checking Astro project (skipped)"
 fi
 
+# Build Astro project once; the Dockerfile packages the portable dist/ output
+run_step "Building Astro project" \
+  bun run b:b || build_failed
+
 # Build docker image or local
 if [[ "$LOCAL" == "true" ]]; then
-  echo -e "${MAGENTA}✦${NC} Building Astro project (skipped)"
-
   # Local docker build — mirrors b:docker:local:<arch> in package.json
   # ponytail: --load is single-arch only; multi-arch comma list overwrites :latest each iteration
   IMAGE=bunapp-$PACKAGE_NAME
@@ -174,8 +176,6 @@ if [[ "$LOCAL" == "true" ]]; then
     || build_failed
   done
 elif [[ "$DOCKER" == "true" ]]; then
-  echo -e "${MAGENTA}✦${NC} Building Astro project (skipped)"
-
   if [ -z "$IMAGE_REGISTRY" ]; then
     echo "Error: IMAGE_REGISTRY is empty in .env.build" >&2
     build_failed
@@ -317,10 +317,6 @@ elif [[ "$DOCKER" == "true" ]]; then
     done
   done
 else
-  # Build Astro project
-  run_step "Building Astro project" \
-    bun run b:b || build_failed
-
   echo -e "${MAGENTA}✦${NC} Building docker image (skipped)"
 fi
 

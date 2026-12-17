@@ -73,9 +73,7 @@ const Navbar = () => {
                                         <a
                                             href={page.href}
                                             class="font-display hover:text-accent-500 block py-2 text-4xl font-normal tracking-[-0.04em] text-balance transition-colors duration-200 ease-out sm:text-5xl"
-                                            onClick={() =>
-                                                setMenuOpen(false)
-                                            }
+                                            onClick={() => setMenuOpen(false)}
                                         >
                                             {page.label}
                                         </a>

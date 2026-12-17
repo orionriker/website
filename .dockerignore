@@ -14,7 +14,6 @@ docker-compose*
 Dockerfile*
 helm-charts
 
-dist/
 node_modules/
 scripts/
 k8s/

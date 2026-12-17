@@ -30,23 +30,16 @@ const { name, image, image_alt, tags, wip } = Astro.props
         <h2 class="card-title font-bold">{name}</h2>
         <div class="flex flex-row justify-between items-center mt-2">
             <div class="flex gap-2">
-                {
-                    tags.map((tag: string) => (
-                        <span class="chip project-chip">{tag}</span>
-                    ))
-                }
+                {tags.map((tag: string) => (
+                    <span class="chip project-chip">{tag}</span>
+                ))}
             </div>
-            {
-                wip && (
-                    <span class="text-yellow-600 dark:text-yellow-400 text-sm flex flex-row justify-center items-center gap-2">
-                        <Icon
-                            name="mdi:information-outline"
-                            size={20}
-                        />
-                        Work In Progress
-                    </span>
-                )
-            }
+            {wip && (
+                <span class="text-yellow-600 dark:text-yellow-400 text-sm flex flex-row justify-center items-center gap-2">
+                    <Icon name="mdi:information-outline" size={20} />
+                    Work In Progress
+                </span>
+            )}
         </div>
     </div>
 </div>
