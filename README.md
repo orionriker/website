@@ -76,7 +76,7 @@ This is my personal portfolio website built with Astro. It showcases my projects
 - [x] Hero
 - [x] About me
 - [x] Skills
-- [ ] Showcase projects
+- [x] Showcase projects
 - [ ] Blog
 
 ## CI/CD
@@ -86,10 +86,10 @@ This is my personal portfolio website built with Astro. It showcases my projects
 - [x] Auto-Sign images using cosign
 - [ ] Auto-Scan images for vulnerabilities and display
 - [x] Small Docker Image
-- [ ] Rolling Releases
+- [x] Rolling Releases
 - [x] Schemantic version handling
 - [x] Kubernetes Support
-- [ ] Multi-Host Deployment
+- [x] Multi-Host Deployment
 
 ## 📜 License
 
