@@ -20,7 +20,10 @@ const { projects } = Astro.props
     <div class="section-heading-row project-carousel-heading">
         <h2 class="page-home-section-heading">Projects</h2>
         <div class="project-carousel-controls">
-            <a class="link text-sm" href="/projects"> All projects </a>
+            <a class="link text-sm" href="/projects">
+                {' '}
+                All projects{' '}
+            </a>
             <div class="project-carousel-buttons">
                 <button
                     type="button"
@@ -51,13 +54,11 @@ const { projects } = Astro.props
         class="project-carousel-track"
         data-project-carousel-track
     >
-        {
-            projects.map((project, index) => (
-                <li class="project-carousel-slide">
-                    <ProjectCard project={project} index={index} />
-                </li>
-            ))
-        }
+        {projects.map((project, index) => (
+            <li class="project-carousel-slide">
+                <ProjectCard project={project} index={index} />
+            </li>
+        ))}
     </ul>
 </div>
 
@@ -87,8 +88,7 @@ const { projects } = Astro.props
                         0,
                         track.scrollWidth - track.clientWidth
                     )
-                    prev.disabled =
-                        maxScroll <= 2 || track.scrollLeft <= 2
+                    prev.disabled = maxScroll <= 2 || track.scrollLeft <= 2
                     next.disabled =
                         maxScroll <= 2 || track.scrollLeft >= maxScroll - 2
                 }

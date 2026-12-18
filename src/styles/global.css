@@ -262,27 +262,6 @@ body {
 }
 
 /*
- * Motion renders the hero at opacity 0 until its own chunk arrives, so a slow
- * connection would otherwise stare at an empty panel. Once `html.hero-slow`
- * is set by the inline timer in Layout.astro, these rules paint the hero
- * regardless of what motion is doing. They beat motion's inline styles
- * because they are !important, which also means motion arriving late cannot
- * snap the hero back to invisible.
- */
-.hero-slow .hero-reveal {
-    opacity: 1 !important;
-    transform: none !important;
-}
-
-/* Same, when scripting is off and the timer that sets .hero-slow never runs. */
-@media (scripting: none) {
-    .hero-reveal {
-        opacity: 1 !important;
-        transform: none !important;
-    }
-}
-
-/*
  * Projects
  */
 .section-heading-row {

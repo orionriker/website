@@ -1,0 +1,45 @@
+---
+import Icon from '@components/Icon'
+
+const socialLinks = [
+    { label: 'Email', href: 'mailto:orionriker@proton.me', icon: 'mdi:email' },
+    {
+        label: 'Github',
+        href: 'https://github.com/orionriker',
+        icon: 'mdi:github',
+    },
+    {
+        label: 'StackOverflow',
+        href: 'https://stackoverflow.com/users/27994192/orionriker',
+        icon: 'mdi:stack-overflow',
+    },
+    {
+        label: 'LinkedIn',
+        href: 'https://www.linkedin.com/in/orionriker/',
+        icon: 'mdi:linkedin',
+    },
+]
+---
+
+<div class="flex flex-col items-center gap-4 text-center sm:gap-7 md:gap-10">
+    <h1 class="type-site-hero">Orion C. Riker.</h1>
+
+    <p class="type-intro text-text-primary max-w-2xl">
+        Full Stack Developer. Federationist. Designer. Maker.
+    </p>
+
+    <div class="flex flex-wrap justify-center gap-2">
+        {socialLinks.map((link) => (
+            <a
+                aria-label={link.label}
+                href={link.href}
+                target="_blank"
+                class="hero-chip-container group"
+            >
+                <span class="hero-chip chip p-2.5! sm:p-3!">
+                    <Icon name={link.icon} width="20" height="20" />
+                </span>
+            </a>
+        ))}
+    </div>
+</div>

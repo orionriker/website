@@ -10,7 +10,6 @@ import Icon from '@components/Icon'
 interface Props {
     title: string
     description?: string
-    page: string
     NoFooter?: boolean
     NoNavbar?: boolean
     AltFooter?: boolean
@@ -38,15 +37,6 @@ const { title, description, NoFooter, NoNavbar, AltFooter } = Astro.props
         />
         <Font cssVariable="--font-instrument" preload />
         <title>{title}</title>
-        <script is:inline>
-            // Caps how long the hero can stay invisible while the motion
-            // chunk arrives. Runs in head, before any island can hydrate, so
-            // the timer starts at first parse. See .hero-slow in global.css.
-            setTimeout(
-                () => document.documentElement.classList.add('hero-slow'),
-                3000
-            )
-        </script>
         <ClientRouter />
         <script is:inline async>
             const applyTheme = () => {
@@ -279,63 +269,4 @@ const { title, description, NoFooter, NoNavbar, AltFooter } = Astro.props
                 </footer>
             ))}
     </body>
-    <script is:inline defer>
-        const initThemeControls = () => {
-                try {
-                    let t = document.documentElement,
-                        e = document.getElementById('theme-light-btn'),
-                        a = document.getElementById('theme-dark-btn'),
-                        n = (e) => {
-                            try {
-                                ;(('dark' === e || 'light' === e) &&
-                                    (localStorage.setItem('theme', e),
-                                    t.setAttribute('data-theme', e)),
-                                    r(e))
-                            } catch (a) {
-                                console.error('setTheme error', a)
-                            }
-                        },
-                        r = (t) => {
-                            ;(e?.classList.remove(
-                                'bg-accent-800',
-                                'text-white'
-                            ),
-                                a?.classList.remove(
-                                    'bg-accent-800',
-                                    'text-white'
-                                ),
-                                'light' === t &&
-                                    e?.classList.add(
-                                        'bg-accent-800',
-                                        'text-white'
-                                    ),
-                                'dark' === t &&
-                                    a?.classList.add(
-                                        'bg-accent-800',
-                                        'text-white'
-                                    ))
-                        }
-                    ;(e &&
-                        !e.dataset.themeInit &&
-                        (e.addEventListener('click', () => n('light')),
-                        (e.dataset.themeInit = 'true')),
-                        a &&
-                            !a.dataset.themeInit &&
-                            (a.addEventListener('click', () => n('dark')),
-                            (a.dataset.themeInit = 'true')))
-                    let i = t.getAttribute('data-theme')
-                    ;('dark' === i || 'light' === i) && r(i)
-                } catch (s) {
-                    console.error('initThemeControls', s)
-                }
-            },
-            onNav = () => requestAnimationFrame(initThemeControls)
-        let onStorage = (t) => {
-            'theme' === t.key && initThemeControls()
-        }
-        ;(initThemeControls(),
-            document.addEventListener('astro:after-swap', onNav),
-            document.addEventListener('astro:page-load', initThemeControls),
-            window.addEventListener('storage', onStorage))
-    </script>
 </html>

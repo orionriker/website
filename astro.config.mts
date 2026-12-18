@@ -110,7 +110,6 @@ function subsetFontProvider() {
 const subsetLocal = subsetFontProvider()
 
 // Integrations
-//import node from '@astrojs/node'
 import bun from '@wyattjoh/astro-bun-adapter'
 import tailwindcss from '@tailwindcss/vite'
 import preact from '@astrojs/preact'
@@ -135,14 +134,6 @@ export default defineConfig({
     logger: logHandlers.console(),
 
     integrations: [
-        (await import('@playform/compress')).default({
-            CSS: false,
-            HTML: false,
-            Image: true,
-            JavaScript: true,
-            JSON: true,
-            SVG: true,
-        }),
         preact({
             compat: true,
             devtools: false,
@@ -177,7 +168,7 @@ export default defineConfig({
 
         optimizeDeps: {
             include: ['motion', 'preact', 'preact/compat'],
-            exclude: ['@astrojs/node', '@wyattjoh/astro-bun-adapter'],
+            exclude: ['@wyattjoh/astro-bun-adapter'],
         },
 
         ssr: {
