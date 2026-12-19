@@ -17,10 +17,15 @@ helm-charts
 node_modules/
 scripts/
 k8s/
+src/
 
 Makefile
 README.md
 LICENSE
+astro.config.mts
+eslint.config.mts
+prettier.config.mts
+tsconfig.json
 
 !scripts/docker
 

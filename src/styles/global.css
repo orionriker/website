@@ -570,6 +570,68 @@ body {
 .project-note-callout + h2 {
     margin-top: 2rem;
 }
+.project-license {
+    display: grid;
+    grid-template-columns: 8.5rem minmax(0, 1fr);
+    gap: 1.25rem 2rem;
+    margin-top: 3.5rem;
+    border-top: 1px solid var(--color-base-800);
+    padding-top: 1.25rem;
+}
+.project-license-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.project-license-label {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-text-secondary);
+}
+.project-license-mark {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+}
+.project-license-mark svg {
+    flex-shrink: 0;
+    color: var(--color-accent-500);
+}
+.project-license-text {
+    margin: 0;
+    max-width: none;
+    color: var(--color-text-secondary);
+    font-size: 0.8125rem;
+    line-height: 1.55;
+}
+.project-license-text a {
+    color: var(--color-text-primary);
+    text-decoration: underline;
+    text-decoration-color: color-mix(
+        in oklab,
+        var(--color-accent-500) 55%,
+        transparent
+    );
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+        color 200ms ease,
+        text-decoration-color 200ms ease;
+}
+.project-license-text a:hover {
+    color: var(--color-accent-500);
+    text-decoration-color: var(--color-accent-500);
+}
 
 @media (width < 640px) {
     .project-detail-title {
@@ -612,6 +674,22 @@ body {
 
     .project-detail-actions .btn {
         flex: 1 1 auto;
+    }
+
+    .project-license {
+        grid-template-columns: 1fr;
+        gap: 0.625rem;
+        margin-top: 2.75rem;
+        padding-top: 1rem;
+    }
+
+    .project-license-heading {
+        gap: 0.25rem;
+    }
+
+    .project-license-text {
+        max-width: none;
+        line-height: 1.5;
     }
 }
 

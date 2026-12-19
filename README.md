@@ -45,26 +45,86 @@ This is my personal portfolio website built with Astro. It showcases my projects
 - **Built-in healthcheck\***  
   \* Please note: the Astro website must provide an /health endpoint for this to work properly!
 
-## 🧞 Special Commands
-
-> [!CAUTION]
-> This section is incomplete.
-
-| Command  | Action                                             |
-| :------- | :------------------------------------------------- |
-| `bun b`  | Builds the astro project using config .env.build   |
-| `bun d`  | Deploys the astro project using config .env.deploy |
-| `bun up` | One command to build and deploy astro project      |
-
 ## 🏗️ Building
 
-> [!CAUTION]
-> This section is incomplete.
+### Requirements
+
+- Bun
+- Docker with buildx
+- jq
+- cosign for signed remote pushes
+- A `.env.build` file based on `.env.build.example`
+
+Copy the example file and fill in your registry, architecture, base flavor, and cosign settings:
+
+```bash
+cp .env.build.example .env.build
+```
+
+`IMAGE_REGISTRY` and `IMAGE_ARCH` are required. With `BASE_FLAVOR=dhi`, the Dockerfile uses its default Docker Hardened Images. With `BASE_FLAVOR=custom`, also set `CUSTOM_BUILDER_IMAGE` and `CUSTOM_RUNTIME_IMAGE`. Remote builds sign with `COSIGN_PRIVATE` and `COSIGN_PASSWORD`.
+
+### Commands
+
+| Command | Action |
+| :--- | :--- |
+| `bun forge` | Builds the Astro site into `dist/` |
+| `bun forge -c` | Type-checks and builds the Astro site |
+| `bun forge -l` | Builds the Astro site and a local Docker image tagged `bunapp-<package-name>:latest` |
+| `bun forge -d` | Builds the Astro site, pushes the image, updates manifests, and signs |
+| `bun forge -d -a linux/arm64` | Same as `-d` with the architecture set on the command line |
+| `bun site` | Runs the Astro build only |
+| `bun verify` | Runs `astro sync` and the TypeScript check |
+| `bun typecheck` | Runs the TypeScript check without `astro sync` |
+
+`bun docker:amd64`, `bun docker:arm64`, and `bun docker:local` wrap the common build flags.
+
+### Build options
+
+| Option | Action |
+| :--- | :--- |
+| `-c`, `--check` | Enable type-checking |
+| `-d`, `--docker` | Build and push a remote Docker image |
+| `-l`, `--local` | Build a local Docker image with `--load` |
+| `-a`, `--arch <arch>` | Override `IMAGE_ARCH`; accepts one architecture or a comma-separated list |
+| `-s`, `--skip-sign` | Skip `cosign` signing |
+| `--tlog` | Upload signatures to the Rekor transparency log; slower |
+| `--no-attest` | Disable SBOM and provenance attestations |
+| `--no-prune` | Skip `docker image prune` on local builds |
+| `-h`, `--help` | Show help |
+
+Remote builds push semantic version, minor, major, `latest`, and per-architecture tags. Signing and SBOM/provenance attestations run by default. Each signature attaches to an image digest, so every tag on that digest shares it. `cosign` skips the Rekor transparency log by default; pass `--tlog` to upload signatures to Rekor. Single-architecture builds push one tag and create the extra tags concurrently when no other architecture needs to be preserved. Multi-architecture builds keep existing entries for other architectures.
 
 ## 🚀 Deploying
 
-> [!CAUTION]
-> This section is incomplete.
+### Requirements
+
+- `ssh` and `rsync`
+- `yq` when `USE_KUBERNETES=true`
+- SSH access to the target host
+- Remote `kubectl` for Kubernetes or `sudo docker compose` for Compose
+- A `.env.deploy` file based on `.env.deploy.example`
+
+```bash
+cp .env.deploy.example .env.deploy
+```
+
+Set `USE_KUBERNETES`, `SSH_KEY`, `SSH_USER`, `SSH_HOST`, `SSH_PORT`, and `REMOTE_PATH`. The script takes the package name and version from `package.json`.
+
+### Commands
+
+| Command | Action |
+| :--- | :--- |
+| `bun ship` | Deploys the current release to the configured host |
+| `bun ship --help` | Shows deploy options |
+| `bun launch` | Type-checks, builds and pushes a remote image, then deploys |
+
+### Deployment modes
+
+`USE_KUBERNETES=true` syncs `k8s/` to `$REMOTE_PATH/<package>`, excludes `*.example` files, runs `kubectl apply -f k8s/`, and waits for the `bunapp-<package>` deployment rollout for up to 120 seconds. The namespace comes from the Kubernetes manifests and defaults to `default`.
+
+`USE_KUBERNETES=false` syncs `compose.yaml` to `$REMOTE_PATH/<package>`, runs `sudo docker compose up -d --pull always`, and prunes unused Docker images.
+
+Deployment uses one multiplexed SSH connection for the rsync and ssh steps.
 
 ## 🚧 TODO
 

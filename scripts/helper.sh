@@ -34,6 +34,7 @@ show_progress() {
 run_step() {
   local msg=$1
   shift
+  local start_time=$SECONDS
   
   # Create temp file for command output
   local output_file=$(mktemp)
@@ -55,13 +56,14 @@ run_step() {
   # Wait for completion and check status
   wait $pid
   local status=$?
+  local elapsed=$((SECONDS - start_time))
   
   if [ $status -eq 0 ]; then
-    printf "\r${GREEN}${CHECK_MARK}${NC} $msg\n"
+    printf "\r${GREEN}${CHECK_MARK}${NC} $msg in ${elapsed}s\n"
     rm -f "$output_file"
     return 0
   else
-    printf "\r${RED}${CROSS_MARK}${NC} $msg\n"
+    printf "\r${RED}${CROSS_MARK}${NC} $msg in ${elapsed}s\n"
     echo ""
     echo -e "${RED}Error output:${NC}"
     echo -e "${GRAY}─────────────────────────────────────${NC}"
@@ -72,10 +74,75 @@ run_step() {
   fi
 }
 
-# Clean ssh-agent stuff when deployment finishes or fails
+# Function to execute multiple commands concurrently with one progress indicator
+run_parallel_step() {
+  local msg=$1
+  shift
+  local start_time=$SECONDS
+  local -a pids=() output_files=()
+  local cmd output_file
+
+  for cmd in "$@"; do
+    output_file=$(mktemp)
+    output_files+=("$output_file")
+    bash -c "$cmd" > "$output_file" 2>&1 &
+    pids+=("$!")
+  done
+
+  local i=0 remaining=${#pids[@]} pid
+  while [ "$remaining" -gt 0 ]; do
+    printf "\r${YELLOW}${BRAILLE[$i]}${NC} $msg"
+    i=$(( (i + 1) % ${#BRAILLE[@]} ))
+    sleep 0.05
+    remaining=0
+    for pid in "${pids[@]}"; do
+      if kill -0 "$pid" 2>/dev/null; then
+        remaining=$((remaining + 1))
+      fi
+    done
+  done
+
+  local failed=0 status idx
+  for idx in "${!pids[@]}"; do
+    status=0
+    wait "${pids[$idx]}" || status=$?
+    if [ "$status" -ne 0 ]; then
+      failed=1
+    fi
+  done
+  local elapsed=$((SECONDS - start_time))
+
+  if [ "$failed" -eq 0 ]; then
+    printf "\r${GREEN}${CHECK_MARK}${NC} $msg in ${elapsed}s\n"
+    rm -f "${output_files[@]}"
+    return 0
+  else
+    printf "\r${RED}${CROSS_MARK}${NC} $msg in ${elapsed}s\n"
+    echo ""
+    echo -e "${RED}Error output:${NC}"
+    for output_file in "${output_files[@]}"; do
+      if [ -s "$output_file" ]; then
+        echo -e "${GRAY}─────────────────────────────────────${NC}"
+        cat "$output_file"
+      fi
+    done
+    echo -e "${GRAY}─────────────────────────────────────${NC}"
+    rm -f "${output_files[@]}"
+    return 1
+  fi
+}
+
+# Clean up SSH connection when deployment finishes or fails
 clean_up() {
-  ssh-agent -k > /dev/null 2>&1
-  rm -f /tmp/bunapp-ssh_vars
+  if [[ -n "${SSH_CONTROL_PATH:-}" ]]; then
+    ssh -O exit -p "${SSH_PORT:-22}" -o "ControlPath=$SSH_CONTROL_PATH" \
+      "${SSH_USER:-}@${SSH_HOST:-}" > /dev/null 2>&1 || true
+    SSH_CONTROL_PATH=""
+  fi
+  if [[ -n "${SSH_CONTROL_DIR:-}" ]]; then
+    rm -rf "$SSH_CONTROL_DIR"
+    SSH_CONTROL_DIR=""
+  fi
 }
 
 # Footer to show message that build failed 

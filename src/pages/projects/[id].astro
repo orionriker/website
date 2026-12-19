@@ -109,6 +109,32 @@ const {
             )}
 
             <Content />
+
+            <footer class="project-license not-prose">
+                <div class="project-license-heading">
+                    <p class="project-license-label">License</p>
+                    <p class="project-license-mark">
+                        <Icon
+                            name="cib:creative-commons"
+                            size={17}
+                            aria-hidden="true"
+                        />
+                        <span>CC BY 4.0</span>
+                    </p>
+                </div>
+                <p class="project-license-text">
+                    Writing © {new Date().getFullYear()} Orion C. Riker.
+                    Licensed under the{' '}
+                    <a
+                        href="https://creativecommons.org/licenses/by/4.0/"
+                        target="_blank"
+                        rel="license noopener noreferrer"
+                    >
+                        Creative Commons Attribution 4.0 International License
+                    </a>
+                    . Any reuse must credit Orion C. Riker.
+                </p>
+            </footer>
         </div>
     </article>
 </Layout>
