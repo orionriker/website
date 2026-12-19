@@ -129,16 +129,14 @@ const MyAge = Math.floor(
     </section>
     <section class="page-container site-section" id="skills">
         <h2 class="page-home-section-heading">Skills & Expertise</h2>
-        <div class="image-wrapper loading mb-12">
-            <Image
-                src={ImageTechStack}
-                alt="Tech Stack"
-                loading={'lazy'}
-                width={1496}
-                height={736}
-                onload="this.parentElement.classList.remove('loading')"
-            />
-        </div>
+        <Image
+            src={ImageTechStack}
+            alt="Tech Stack"
+            loading={'lazy'}
+            width={1496}
+            height={736}
+            class="skills-image mb-12"
+        />
         <SkillsTabs client:visible />
     </section>
 </Layout>

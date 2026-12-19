@@ -7,5 +7,6 @@ declare module 'framer-motion' {
     export const AnimatePresence: ComponentType<any>
     export const LazyMotion: ComponentType<any>
     export const domMax: any
+    export const useReducedMotion: () => boolean | null
     export type Variants = any
 }
